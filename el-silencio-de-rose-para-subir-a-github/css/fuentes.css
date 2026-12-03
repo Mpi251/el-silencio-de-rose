@@ -1,0 +1,11 @@
+/* Tipografías incrustadas (SIL OFL). "Newsreader" usa Lora, una serif de lectura equivalente. */
+@font-face{font-family:"Jura";font-weight:300;font-style:normal;font-display:swap;src:url("../assets/fonts/Jura-Light.woff") format("woff")}
+@font-face{font-family:"Jura";font-weight:500;font-style:normal;font-display:swap;src:url("../assets/fonts/Jura-Medium.woff") format("woff")}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url("../assets/fonts/Inter-Regular.woff") format("woff")}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url("../assets/fonts/Inter-Medium.woff") format("woff")}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url("../assets/fonts/Inter-SemiBold.woff") format("woff")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:normal;font-display:swap;src:url("../assets/fonts/Lora-Regular.woff") format("woff")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:italic;font-display:swap;src:url("../assets/fonts/Lora-Italic.woff") format("woff")}
+@font-face{font-family:"Newsreader";font-weight:700;font-style:normal;font-display:swap;src:url("../assets/fonts/Lora-Bold.woff") format("woff")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-style:normal;font-display:swap;src:url("../assets/fonts/JetBrainsMono-Regular.woff") format("woff")}
+@font-face{font-family:"JetBrains Mono";font-weight:600;font-style:normal;font-display:swap;src:url("../assets/fonts/JetBrainsMono-Bold.woff") format("woff")}
