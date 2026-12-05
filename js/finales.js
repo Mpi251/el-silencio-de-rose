@@ -5,9 +5,9 @@ var pie=el("pie");pie.innerHTML='<button data-ir="finales"><span id="pie-n"></sp
 pie.addEventListener("click",function(e){var b=e.target.closest("button");if(b)R.ir(b.dataset.ir)});
 function cuenta(){var k=0;C.finales.forEach(function(i){if(R.estado.finales.indexOf(i)>-1)k++});return k}
 var vistos=[];try{vistos=JSON.parse(localStorage.getItem("rose_gal"))||[]}catch(e){}
-function galeria(){var k=cuenta(),nuevas=[],h='<header><h2>Finales</h2><div class="gal-prog"><b>'+k+" / "+C.finales.length+'</b><span><i style="width:'+k/C.finales.length*100+'%"></i></span></div></header><div class="gal-g">';
+function galeria(){var k=cuenta(),nuevas=[],h='<header><div class="gal-tit"><h2>Finales</h2><p class="gal-ayuda">Tocá un final desbloqueado para volver a verlo.</p></div><div class="gal-prog"><b>'+k+" / "+C.finales.length+'</b><span><i style="width:'+k/C.finales.length*100+'%"></i></span></div></header><div class="gal-g">';
  C.finales.forEach(function(id,j){var m=C.FIN_META[id]||{},on=R.estado.finales.indexOf(id)>-1,n=N[id];
-  h+='<article class="fc t-'+(m.tipo||"")+(on?" on":"")+(on&&vistos.indexOf(id)<0?" nueva":"")+'" style="--d:'+j+'"><div class="fc-top"><span class="fc-n">'+(j+1<10?"0":"")+(j+1)+'</span><span class="fc-t">'+(on?m.tipo:"sin descubrir")+'</span></div>'
+  h+='<article'+(on?' role="button" tabindex="0" data-f="'+id+'" aria-label="Volver a ver: '+(n?n.titulo.replace(/^Final \d+ · /,""):id)+'"':'')+' class="fc t-'+(m.tipo||"")+(on?" on":"")+(on&&vistos.indexOf(id)<0?" nueva":"")+'" style="--d:'+j+'"><div class="fc-top"><span class="fc-n">'+(j+1<10?"0":"")+(j+1)+'</span><span class="fc-t">'+(on?m.tipo:"sin descubrir")+'</span></div>'
   +'<h3>'+(on&&n?n.titulo.replace(/^Final \d+ · /,""):"· · ·")+'</h3><p>'+(on&&n?n.nota:"Un final que se decide hacia el acto "+m.acto+". Probá otros caminos.")+'</p><footer>Acto '+m.acto+(on?"":" · bloqueado")+'</footer></article>'});
  el("galeria").innerHTML=h+"</div>";C.finales.forEach(function(id){if(R.estado.finales.indexOf(id)>-1&&vistos.indexOf(id)<0)vistos.push(id)});try{localStorage.setItem("rose_gal",JSON.stringify(vistos))}catch(e){}}
 var LBA={1:"Acto 1 · La viuda",1.5:"Interludio · La casona",2:"Acto 2 · El sótano",3:"Acto 3 · La traición",4:"Acto 4 · El primero que cruza",5:"Acto 5 · Noviembre"};
@@ -18,7 +18,9 @@ function momentos(){var ac=R.estado.actos||{},sn=R.estado.snaps||[],cu=(N[R.esta
  sn.slice().map(function(x,i){return{x:x,i:i}}).reverse().slice(0,12).forEach(function(o){var nd=N[o.x.id]||{};h+='<button class="mo" style="--d:'+(m++)+'" data-d="'+o.i+'"><small>'+(nd.acto?"Acto "+(nd.acto===1.5?"· interludio":nd.acto):"")+'</small><b>'+o.x.t+'</b></button>'});
  if(!m)h+='<p class="mo-p">Todavía no tomaste decisiones.</p>';
  el("galeria").innerHTML=h+"</div>"}
-el("galeria").addEventListener("click",function(e){var b=e.target.closest(".mo");if(!b)return;if(b.dataset.d)R.volver(+b.dataset.d);else if(b.dataset.g)R.irActo(+b.dataset.g)});
+function verFinal(e){var f=e.target.closest(".fc[data-f]");if(!f)return false;if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return false;e.preventDefault();R.ir(f.dataset.f);return true}
+el("galeria").addEventListener("keydown",verFinal);
+el("galeria").addEventListener("click",function(e){if(verFinal(e))return;var b=e.target.closest(".mo");if(!b)return;if(b.dataset.d)R.volver(+b.dataset.d);else if(b.dataset.g)R.irActo(+b.dataset.g)});
 var CR=[["Obra","<b>El silencio de Rose</b><br>Expansión transmedia interactiva de <i>Detroit: Become Human</i>.<br>Universidad Nacional de Villa María (UNVM) · Narrativas audiovisuales interactivas · 2026"],
 ["Historia, guion y diseño","Pilar Cabrera<br>Trabajo final individual"],
 ["Programación, imágenes y sonido","Programación de Pilar Cabrera, con asistencia de Claude (Anthropic).<br>Imágenes generadas con Nano Banana. Música y ambiente sintetizados por código en el navegador (Web Audio)."],
