@@ -441,7 +441,6 @@ body.galeria #galeria>:first-child,body.creditos #creditos-v>:first-child{margin
 body.galeria #galeria>:last-child,body.creditos #creditos-v>:last-child{margin-bottom:auto}
 body.guia #guia{align-content:center}
 body.creditos #creditos-v .tk{flex:none;margin-bottom:4px}
-body.portada #zona-texto{top:auto!important;bottom:50px!important}
 #panel-menu{overflow-y:auto!important;scrollbar-width:thin}
 @media(max-height:760px){
  #opciones{gap:6px!important}
@@ -490,3 +489,57 @@ body.menu-abierto #solapa{left:min(380px,92vw)}
 #panel-menu .m-cuerpo .peq{margin-top:10px}
 #solapa{padding:22px 12px!important;font-size:13px!important;border-color:rgba(127,211,255,.6)!important;background:rgba(10,16,24,.9)!important;box-shadow:0 0 18px -6px rgba(46,168,255,.6)}
 @media(max-height:620px){.m-tam,.m-vol,.m-sw,.m-b{min-height:42px;padding:5px 12px;font-size:14px}.m-cuerpo{gap:6px}}
+
+/* ===== Portada más centrada ===== */
+body.portada #anillo{top:15vh}
+body.portada #tit{top:32vh}
+body.portada #zona-texto{top:47vh!important;bottom:auto!important}
+@media(max-height:620px){body.portada #anillo{top:12vh}body.portada #tit{top:29vh}body.portada #zona-texto{top:44vh!important}}
+/* ===== Créditos: aire entre el recuadro de TikTok y los botones ===== */
+body.creditos #creditos-v{bottom:176px}
+@media(max-height:760px){body.creditos #creditos-v{bottom:132px}}
+/* ===== Aviso sobre la imagen: si no entra libre, queda como etiqueta chica ===== */
+.objeto.obj-tag{left:auto!important;top:auto!important;right:14px;bottom:96px;width:150px!important;min-height:0!important;transform:none!important;z-index:6;padding:8px 10px!important}
+.objeto.abierto{z-index:7;max-width:min(340px,86vw)}
+/* ===== Pantalla "Elegir otro momento" ===== */
+.mo-p{margin:0 0 14px;font-size:14px;color:var(--t2);max-width:60ch}.mo-h{margin:18px 0 10px;font:500 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--cian2)}
+.mo-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mo{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px 16px;min-height:76px;border:1px solid rgba(127,211,255,.28);background:rgba(10,16,24,.78);color:var(--t1);cursor:pointer;font:500 15px/1.3 var(--ui);animation:fcIn .5s both;animation-delay:calc(var(--d,0)*45ms);transition:border-color .2s,background .2s,transform .2s}
+.mo small{font:500 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--cian2)}.mo b{font-weight:500}
+.mo:hover,.mo:focus-visible{border-color:var(--cian);background:rgba(46,168,255,.14);transform:translateY(-2px);outline:none}
+@keyframes fcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ===== Final canónico: puesta cinematográfica ===== */
+body[data-fin="F1"] #vineta::before,body[data-fin="F1"] #vineta::after{content:"";position:fixed;left:0;right:0;height:7vh;background:#000;z-index:1}
+body[data-fin="F1"] #vineta::before{top:0}body[data-fin="F1"] #vineta::after{bottom:0}
+body[data-fin="F1"] #zona-texto{top:auto!important;bottom:calc(7vh + 76px)!important;left:50%!important;transform:translateX(-50%)!important;width:min(960px,90vw)!important;max-height:none!important;text-align:center}
+body[data-fin="F1"] #zona-texto::before{content:"";position:absolute;z-index:-1;left:-50vw;right:-50vw;top:-18vh;bottom:-90px;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.62) 38%,rgba(0,0,0,.88));pointer-events:none}
+body[data-fin="F1"] #papel{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important;margin:0 0 18px!important;transform:none!important;overflow:visible}
+body[data-fin="F1"] #papel::before,body[data-fin="F1"] #papel::after{display:none!important}
+body[data-fin="F1"] #cab{justify-content:center;border:0;margin-bottom:10px;font:500 11px var(--mono);letter-spacing:.42em;color:#F2D9A0}
+body[data-fin="F1"] #texto{font:400 clamp(20px,1.9vw,31px)/1.5 "Lora",Georgia,serif!important;color:#fff;text-shadow:0 2px 20px #000,0 0 3px #000}
+body[data-fin="F1"] #nota{margin-top:14px;font:italic 400 clamp(14px,1.2vw,19px)/1.5 "Lora",Georgia,serif;color:rgba(255,255,255,.72);text-shadow:0 1px 12px #000}
+body[data-fin="F1"] #opciones{display:flex!important;flex-wrap:wrap;justify-content:center;gap:10px!important}
+body[data-fin="F1"] .opcion{display:flex!important;align-items:center;gap:10px;width:auto!important;max-width:none!important;min-height:44px!important;padding:0 20px 0 14px!important;border:1px solid rgba(255,255,255,.3)!important;background:rgba(0,0,0,.45)!important;color:#fff;font:500 14px var(--ui)!important;backdrop-filter:blur(6px);justify-self:auto}
+body[data-fin="F1"] .opcion .num{width:auto;min-width:0;background:none!important;border:0!important;color:#F2D9A0;font:500 12px var(--mono)}
+body[data-fin="F1"] .opcion i,body[data-fin="F1"] .opcion::after,body[data-fin="F1"] .opcion::before{display:none!important}
+body[data-fin="F1"] .opcion:first-child{border-color:#E8A33D!important;background:rgba(232,163,61,.22)!important;font-size:15px!important}
+body[data-fin="F1"] .opcion:hover,body[data-fin="F1"] .opcion:focus-visible{background:rgba(255,255,255,.18)!important;border-color:#fff!important}
+body[data-fin="F1"] #metro{bottom:calc(7vh + 6px)}
+@media(max-height:620px){body[data-fin="F1"] #zona-texto{bottom:calc(7vh + 64px)!important}body[data-fin="F1"] #texto{font-size:clamp(16px,1.7vw,24px)!important}}
+.mo-g{justify-content:center}body.galeria #galeria .mo-p{text-align:center;margin-left:auto;margin-right:auto}body.galeria #galeria>header{justify-content:center;text-align:center}.mo-h{text-align:center}
+.objeto[hidden]{display:none!important}
+
+/* Final canon (F1) · composición con la imagen del encuentro: el relato va arriba, sobre el cielo, y el botón abajo, sobre la nieve; así no tapa a los personajes */
+body[data-fin="F1"] #zona-texto{top:calc(7vh + 10px)!important;bottom:auto!important;left:7vw!important;right:7vw!important;width:auto!important;transform:none!important;max-height:none!important}
+body[data-fin="F1"] #zona-texto::before{top:-7vh;bottom:-3vh;left:-8vw;right:-8vw;background:linear-gradient(to bottom,rgba(0,0,0,.82),rgba(0,0,0,.6) 62%,transparent)}
+body[data-fin="F1"] #texto{font-size:clamp(17px,1.55vw,26px)!important;line-height:1.42!important}
+body[data-fin="F1"] #cab{margin-bottom:6px}
+body[data-fin="F1"] #nota{position:fixed;left:7vw;right:7vw;bottom:calc(7vh + 76px + 52px);margin:0;text-align:center}
+body[data-fin="F1"] #opciones{position:fixed;left:0;right:0;bottom:calc(7vh + 76px)}
+@media(max-height:620px){body[data-fin="F1"] #texto{font-size:clamp(15px,1.45vw,21px)!important}body[data-fin="F1"] #nota{bottom:calc(7vh + 64px + 48px)}body[data-fin="F1"] #opciones{bottom:calc(7vh + 64px)}}
+/* F1: recuadro oscuro detrás del relato y de la nota, para que la letra no se pierda sobre la imagen */
+body[data-fin="F1"] #zona-texto::before{display:none}
+body[data-fin="F1"] #papel{background:rgba(6,11,18,.86)!important;border:1px solid rgba(232,163,61,.45)!important;box-shadow:0 8px 30px rgba(0,0,0,.55)!important;backdrop-filter:none!important;padding:12px 26px 14px!important;margin:0 auto!important;width:fit-content;max-width:100%}
+body[data-fin="F1"] #texto{font-weight:500;text-shadow:0 1px 8px #000}
+body[data-fin="F1"] #nota{width:fit-content;max-width:86vw;margin:0 auto;left:0;right:0;padding:7px 18px;background:rgba(6,11,18,.78);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.88);backdrop-filter:blur(6px)}
+body[data-fin="F1"] #papel{max-height:none!important;overflow:visible!important;height:auto!important}

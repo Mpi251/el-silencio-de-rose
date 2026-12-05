@@ -10,5 +10,6 @@ p("intro2",{texto:"Yo vendo calabazas y miel. Nadie va a escribir mi nombre en n
  opciones:[{t:"Recordar",ir:"1.1",nuevo:true},{t:"¿No jugaste? Guía rápida",ir:"glosario"}]});
 p("finales",{rapido:true,galeria:true,titulo:"Finales",texto:"Galería de finales descubiertos.",opciones:[{t:"Volver",ir:"__volver"}]});
 p("creditos",{rapido:true,creditos:true,titulo:"Créditos",texto:"Créditos de El silencio de Rose.",opciones:[{t:"Ver finales desbloqueados",ir:"finales"},{t:"Elegir otro momento de la historia · volver a la portada",ir:"portada"}]});
+p("momentos",{rapido:true,galeria:false,momentos:true,titulo:"Elegir otro momento",texto:"Elegir otro momento de la historia.",opciones:[{t:"Volver",ir:"__volver"}]});
 p("glosario",{rapido:true,guia:true,titulo:"Guía rápida",texto:"Guía rápida: el mundo de la historia, los personajes y cómo se juega.",opciones:[{t:"Volver",ir:"intro2"}]});
 })(window.NODES=window.NODES||{});
