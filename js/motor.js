@@ -53,11 +53,12 @@ function escribir(t,fin){clearTimeout(tmr);var el=$("texto"),d=false,i=0;el.inne
  if(C.reducirMovimiento||!C.velocidadEscritura||(actual&&actual.rapido))return completar();
  (function paso(){if(i>=spans.length)return completar();spans[i].classList.add("v");var c=t[i++];tmr=setTimeout(paso,c===","?120:c==="."?280:c==="…"?500:C.velocidadEscritura)})()}
 function opciones(n){var box=$("opciones"),lista=(n.opciones||[]).filter(function(o){return !o.si||o.si(S)});
- pips(n);if(n.final||n.cierre){var fn0=n.final?n:N.F1,dn=N[fn0.decision],vd={t:"Volver a decidir"+(dn?" en «"+dn.titulo+"»":""),fn:function(){S.enFinal=null;rebobinar(fn0.decision)}},ex=fn0.extra||[],res=[{t:"Elegir otro momento de la historia",ir:"momentos"},{t:"Ver los créditos",ir:"creditos"},{t:"Volver a la portada",ir:"portada"}];lista=n.id==="F1"?[].concat(ex):n.cierre?[vd].concat(res):[].concat([vd],ex,res)}if(!lista.length&&n.siguiente)lista=[{t:"Continuar",ir:n.siguiente}];
+ pips(n);if(n.final||n.epilogo){var fn0=n.final?n:N.F1,dn=N[fn0.decision],vd={t:"Volver a decidir"+(dn?" en «"+dn.titulo+"»":""),fn:function(){S.enFinal=null;rebobinar(fn0.decision)}},ex=fn0.extra||[],res=[{t:"Elegir otro momento de la historia",ir:"momentos"},{t:"Ver los créditos",ir:"creditos"},{t:"Volver a la portada",ir:"portada"}];lista=n.id==="F1"?[].concat(ex):n.epilogo?[vd].concat(res):[].concat([vd],ex,res)}if(!lista.length&&n.siguiente)lista=[{t:"Continuar",ir:n.siguiente}];
  lista.forEach(function(o,i){var b=document.createElement("button");b.className="opcion";b.style.setProperty("--i",i);b.innerHTML='<span class="num">'+(i+1)+'</span><span>'+o.t+'</span><i class="brillo"></i>';b.onclick=function(){elegir(o,b)};box.appendChild(b)});encajar()}
 function encajar(){if(!B.classList.contains("con-img"))return;var t=$("texto"),z=$("zona-texto"),lim=innerHeight-84,fs=parseFloat(getComputedStyle(t).fontSize);while(z.getBoundingClientRect().bottom>lim&&fs>14){fs--;t.style.fontSize=fs+"px"}}
-function elegir(o,b){if(B.classList.contains("eligiendo"))return;B.classList.add("eligiendo");b.classList.add("sel");aplicar(o.efectos);guardar();
- setTimeout(function(){B.classList.remove("eligiendo");if(o.nuevo)nueva();if(o.fn)o.fn();else{var t=typeof o.ir==="function"?o.ir(S):o.ir;ir(t==="__volver"?(desde||"portada"):t)}},900)}
+function elegir(o,b){if(B.classList.contains("eligiendo"))return;B.classList.add("eligiendo");b.classList.add("sel");try{aplicar(o.efectos)}catch(e){}guardar();
+ var libre=setTimeout(function(){B.classList.remove("eligiendo")},4000);
+ setTimeout(function(){B.classList.remove("eligiendo");clearTimeout(libre);try{if(o.nuevo)nueva();if(o.fn)o.fn();else{var t=typeof o.ir==="function"?o.ir(S):o.ir;ir(t==="__volver"?(desde||"portada"):t)}}catch(e){var d=typeof o.ir==="string"?o.ir:null;if(d)location.hash="#"+H(d)}},900)}
 var desde=null;
 function ir(id){var ap={finales:1,creditos:1,redes:1,momentos:1};if(ap[id]&&actual&&!ap[actual.id])desde=actual.id;if(location.hash==="#"+H(id))mostrar(id);else location.hash="#"+H(id)}
 function render(id,n){var el=$("texto");
